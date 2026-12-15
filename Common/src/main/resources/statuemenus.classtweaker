@@ -1,14 +1,13 @@
 classTweaker    v2  official
-transitive-accessible   field   net/minecraft/world/SimpleContainer items   Lnet/minecraft/core/NonNullList;
-transitive-mutable  field   net/minecraft/world/SimpleContainer items   Lnet/minecraft/core/NonNullList;
-accessible  field   net/minecraft/world/entity/decoration/ArmorStand    disabledSlots   I
-mutable field   net/minecraft/world/entity/decoration/ArmorStand    disabledSlots   I
-accessible  field   net/minecraft/client/gui/components/Tooltip message Lnet/minecraft/network/chat/Component;
-accessible  field   net/minecraft/client/gui/components/Tooltip cachedTooltip   Ljava/util/List;
-accessible  field   net/minecraft/client/gui/components/Tooltip splitWithLanguage   Lnet/minecraft/locale/Language;
 transitive-accessible   field   net/minecraft/client/gui/components/ImageButton sprites Lnet/minecraft/client/gui/components/WidgetSprites;
 transitive-mutable  field   net/minecraft/client/gui/components/ImageButton sprites Lnet/minecraft/client/gui/components/WidgetSprites;
-extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    getSprite   ()Lnet/minecraft/resources/Identifier;
-extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    getHandleSprite ()Lnet/minecraft/resources/Identifier;
-extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    setValueFromMouse   (Lnet/minecraft/client/input/MouseButtonEvent;)V
+transitive-accessible   field   net/minecraft/world/SimpleContainer items   Lnet/minecraft/core/NonNullList;
+transitive-mutable  field   net/minecraft/world/SimpleContainer items   Lnet/minecraft/core/NonNullList;
 accessible  field   net/minecraft/client/gui/components/AbstractSliderButton    dragging    Z
+extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    getHandleSprite ()Lnet/minecraft/resources/Identifier;
+extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    getSprite   ()Lnet/minecraft/resources/Identifier;
+extendable  method  net/minecraft/client/gui/components/AbstractSliderButton    setValueFromMouse   (Lnet/minecraft/client/input/MouseButtonEvent;)V
+accessible  field   net/minecraft/client/gui/components/Tooltip cachedTooltip   Ljava/util/List;
+accessible  field   net/minecraft/client/gui/components/Tooltip splitWithLanguage   Lnet/minecraft/locale/Language;
+accessible  field   net/minecraft/world/entity/decoration/ArmorStand    disabledSlots   I
+mutable field   net/minecraft/world/entity/decoration/ArmorStand    disabledSlots   I

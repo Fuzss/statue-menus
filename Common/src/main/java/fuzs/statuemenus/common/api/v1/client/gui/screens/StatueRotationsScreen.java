@@ -317,8 +317,8 @@ public class StatueRotationsScreen extends AbstractStatueScreen {
     }
 
     private void toggleLockButtons() {
-        this.lockButtons[0].visible = !clampRotations;
-        this.lockButtons[1].visible = clampRotations;
+        this.lockButtons[0].setVisible(!clampRotations);
+        this.lockButtons[1].setVisible(clampRotations);
     }
 
     @Override

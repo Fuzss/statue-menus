@@ -4,9 +4,10 @@ import fuzs.statuemenus.common.impl.StatueMenus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -23,9 +24,9 @@ public abstract class CheckboxTextButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        Identifier sprite = this.getSprites(this.isTicked()).get(this.active, this.isHoveredOrFocused());
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        Identifier sprite = this.getSprites(this.isTicked()).get(this.active, this.isHighlighted());
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 sprite,
                 this.getX() + 2,
                 this.getY() + 2,
@@ -37,7 +38,7 @@ public abstract class CheckboxTextButton extends ImageButton {
                 this.getMessage(),
                 this.getX() + this.getTextOffsetX(),
                 this.getY() + this.getTextOffsetY(),
-                ARGB.color(this.alpha, this.getTextColor(this.active, this.isHoveredOrFocused())));
+                ARGB.color(this.alpha, this.getTextColor(this.active, this.isHighlighted())));
     }
 
     protected abstract boolean isTicked();
@@ -58,7 +59,7 @@ public abstract class CheckboxTextButton extends ImageButton {
         if (!isActive) {
             return 0XFFA0A0A0;
         } else if (isHovered) {
-            return DyeColor.YELLOW.getTextColor();
+            return AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(DyeColor.YELLOW);
         } else {
             return -1;
         }

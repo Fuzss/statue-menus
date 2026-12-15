@@ -4,11 +4,11 @@ import fuzs.statuemenus.common.api.v1.network.client.data.DataSyncHandler;
 import fuzs.statuemenus.common.api.v1.world.inventory.StatueHolder;
 import fuzs.statuemenus.common.impl.StatueMenus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
@@ -131,14 +131,14 @@ public abstract class StatueTickBoxScreen<T> extends AbstractStatueScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 SEARCH_SPRITE,
                 this.leftPos + 14,
                 this.topPos + 30,
                 76,
                 12);
-        this.name.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        this.name.extractRenderState(guiGraphics);
     }
 }

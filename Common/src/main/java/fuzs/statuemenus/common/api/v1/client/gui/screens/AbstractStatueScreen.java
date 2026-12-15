@@ -12,6 +12,7 @@ import fuzs.statuemenus.common.api.v1.world.inventory.data.StatuePose;
 import fuzs.statuemenus.common.api.v1.world.inventory.data.StatueScreenType;
 import fuzs.statuemenus.common.impl.StatueMenus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
@@ -19,7 +20,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -155,7 +155,7 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
 
     protected void toggleMenuRendering(boolean disableMenuRendering) {
         if (this.closeButton != null) {
-            this.closeButton.visible = !disableMenuRendering;
+            this.closeButton.setVisible(!disableMenuRendering);
         }
     }
 
@@ -188,8 +188,11 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
         if (!this.disableMenuRendering()) {
             if (this.showInventoryEntity()) {
                 int posX = this.leftPos + this.inventoryEntityX + 1;
@@ -242,10 +245,12 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (!this.disableMenuRendering()) {
+            int mouseX = guiGraphics.mouseX();
+            int mouseY = guiGraphics.mouseY();
             this.extractTransparentBackground(guiGraphics);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blit(GuiPipeline.TEXTURED,
                     TEXTURE_LOCATION,
                     this.leftPos,
                     this.topPos,
@@ -264,7 +269,7 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
                     mouseY,
                     this.dataSyncHandler.getScreenTypes());
             if (this.showInventoryEntity()) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                         BACKGROUND_SPRITE,
                         this.leftPos + this.inventoryEntityX,
                         this.topPos + this.inventoryEntityY,
@@ -357,7 +362,7 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
     private static <T extends Screen & StatueScreen> boolean openTabScreen(T screen, StatueScreenType screenType, boolean clickSound) {
         if (screenType != screen.getScreenType()) {
             if (clickSound) {
-                SimpleSoundInstance sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F);
+                SimpleSoundInstance sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK);
                 screen.minecraft.getSoundManager().play(sound);
             }
 
@@ -392,7 +397,7 @@ public abstract class AbstractStatueScreen extends Screen implements MenuAccess<
 
             boolean selected = tabType == screen.getScreenType();
             Identifier sprite = sprites.get(selected, false);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tabX, tabY, 36, 26);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, tabX, tabY, 36, 26);
             guiGraphics.fakeItem(tabType.item().create(), tabX + 10, tabY + 5);
             if (!selected && mouseX > tabX && mouseX <= tabX + 32 && mouseY > tabY && mouseY <= tabY + 26) {
                 guiGraphics.requestCursor(CursorTypes.POINTING_HAND);

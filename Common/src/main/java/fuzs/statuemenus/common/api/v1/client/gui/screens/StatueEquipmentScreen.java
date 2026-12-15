@@ -8,12 +8,12 @@ import fuzs.statuemenus.common.api.v1.world.inventory.data.StatueScreenType;
 import fuzs.statuemenus.common.impl.StatueMenus;
 import fuzs.statuemenus.common.impl.world.inventory.ArmorStandSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -119,8 +119,10 @@ public class StatueEquipmentScreen extends AbstractContainerScreen<StatueMenu> i
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         if (this.menu.getCarried().isEmpty()) {
             AbstractStatueScreen.getHoveredTab(this.leftPos,
                     this.topPos,
@@ -140,9 +142,12 @@ public class StatueEquipmentScreen extends AbstractContainerScreen<StatueMenu> i
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 TEXTURE_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -157,7 +162,7 @@ public class StatueEquipmentScreen extends AbstractContainerScreen<StatueMenu> i
             if (equipmentSlot != null) {
                 Slot slot = this.menu.slots.get(j++);
                 if (slot.isActive() && this.isSlotRestricted(this.menu.getEntity(), equipmentSlot)) {
-                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                    guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                             SLOT_DISABLED_SPRITE,
                             this.leftPos + slot.x - 1,
                             this.topPos + slot.y - 1,
@@ -199,13 +204,13 @@ public class StatueEquipmentScreen extends AbstractContainerScreen<StatueMenu> i
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         // NO-OP
     }
 
     @Override
     public boolean keyPressed(KeyEvent keyEvent) {
-        if (this.menu.getCarried().isEmpty() && this.hoveredSlot == null) {
+        if (this.menu.getCarried().isEmpty() && this.getHoveredSlot() == null) {
             List<StatueScreenType> tabs = this.dataSyncHandler.getScreenTypes();
             AbstractStatueScreen.handleHotbarKeyPressed(keyEvent, this, tabs);
         }

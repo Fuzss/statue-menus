@@ -31,7 +31,7 @@ public class ImageTextButton extends ImageButton {
 
     @Override
     public Component getMessage() {
-        return this.active && this.isHoveredOrFocused() ? this.message : this.inactiveMessage;
+        return this.active && this.isHighlighted() ? this.message : this.inactiveMessage;
     }
 
     @Override
@@ -41,8 +41,8 @@ public class ImageTextButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
         this.extractDefaultLabel(guiGraphics);
     }
 

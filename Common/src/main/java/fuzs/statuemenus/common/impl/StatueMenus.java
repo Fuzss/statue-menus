@@ -5,14 +5,16 @@ import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerInteractEvents;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.statuemenus.common.api.v1.helper.ArmorStandInteractHelper;
 import fuzs.statuemenus.common.api.v1.world.entity.decoration.ArmorStandStatue;
 import fuzs.statuemenus.common.api.v1.world.inventory.StatueMenu;
 import fuzs.statuemenus.common.api.v1.world.inventory.data.StatueStyleOption;
 import fuzs.statuemenus.common.impl.network.client.*;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +34,8 @@ public class StatueMenus implements ModConstructor {
     public static final String MOD_NAME = "Statue Menus";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
-    public static final Identifier ARMOR_STAND_IDENTIFIER = id("armor_stand");
+    public static final ResourceKey<MenuType<?>> ARMOR_STAND_KEY = ResourceKey.create(Registries.MENU,
+            id("armor_stand"));
 
     @Override
     public void onConstructMod() {
@@ -41,10 +44,13 @@ public class StatueMenus implements ModConstructor {
 
     @SuppressWarnings("unchecked")
     private static void setupDevelopmentEnvironment() {
-        if (!ModLoaderEnvironment.INSTANCE.isDevelopmentEnvironment(MOD_ID)) return;
+        if (!ModLoaderEnvironment.INSTANCE.isDevelopmentEnvironment(MOD_ID)) {
+            return;
+        }
+
         RegistryManager registry = RegistryManager.from(MOD_ID);
         Object[] holder = new Object[1];
-        holder[0] = registry.registerMenuType(ARMOR_STAND_IDENTIFIER.getPath(),
+        holder[0] = registry.registerMenuType(ARMOR_STAND_KEY.identifier().getPath(),
                 (int containerId, Inventory inventory, StatueMenu.Data data) -> {
                     return new <ArmorStand>StatueMenu(((Holder.Reference<MenuType<StatueMenu>>) holder[0]).value(),
                             containerId,

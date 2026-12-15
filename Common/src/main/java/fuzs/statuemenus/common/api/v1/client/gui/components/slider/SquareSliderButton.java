@@ -3,7 +3,6 @@ package fuzs.statuemenus.common.api.v1.client.gui.components.slider;
 import fuzs.statuemenus.common.impl.world.inventory.StatuePoses;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.util.Mth;
 
 public abstract class SquareSliderButton extends AbstractSquareSliderButton implements ClearableSliderButton {
     private boolean dirty;
@@ -23,13 +22,13 @@ public abstract class SquareSliderButton extends AbstractSquareSliderButton impl
 
     @Override
     protected void setHorizontalValue(double newValue) {
-        double value = StatuePoses.snapValue(Mth.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
+        double value = StatuePoses.snapValue(Math.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
         super.setHorizontalValue(value);
     }
 
     @Override
     protected void setVerticalValue(double newValue) {
-        double value = StatuePoses.snapValue(Mth.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
+        double value = StatuePoses.snapValue(Math.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
         super.setVerticalValue(value);
     }
 

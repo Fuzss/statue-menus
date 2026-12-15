@@ -81,7 +81,7 @@ public class StatuePosesScreen extends AbstractStatueScreen {
             this.cycleButtons[0].active = newFirstPoseIndex - this.poseButtons.length >= 0;
             this.cycleButtons[1].active = newFirstPoseIndex + this.poseButtons.length < StatuePoses.size();
             for (int i = 0; i < this.poseButtons.length; i++) {
-                this.poseButtons[i].visible = getPoseAt(i).isPresent();
+                this.poseButtons[i].setVisible(getPoseAt(i).isPresent());
                 this.poseButtons[i].setFocused(false);
             }
         }
@@ -103,8 +103,9 @@ public class StatuePosesScreen extends AbstractStatueScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        float partialTick = guiGraphics.partialTicks();
         StatueEntity statueEntity = this.holder.getStatueEntity();
         StatuePose originalPose = StatuePose.fromEntity(statueEntity);
         for (int i = 0; i < this.poseButtons.length; i++) {

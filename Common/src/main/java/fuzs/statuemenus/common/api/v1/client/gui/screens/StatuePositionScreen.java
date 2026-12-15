@@ -1,6 +1,6 @@
 package fuzs.statuemenus.common.api.v1.client.gui.screens;
 
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
 import fuzs.statuemenus.common.api.v1.client.gui.components.ConfirmationImageButton;
 import fuzs.statuemenus.common.api.v1.client.gui.components.slider.ImageSliderButton;
@@ -171,7 +171,7 @@ public class StatuePositionScreen extends StatueButtonsScreen {
         protected Component getTooltipComponent(double mouseValue) {
             mouseValue = toLogarithmicValue(mouseValue);
             mouseValue = (int) (mouseValue * 100.0F) / 100.0F;
-            mouseValue = Mth.clamp(mouseValue, ScaleAttributeHelper.MIN_SCALE, ScaleAttributeHelper.MAX_SCALE);
+            mouseValue = Math.clamp(mouseValue, ScaleAttributeHelper.MIN_SCALE, ScaleAttributeHelper.MAX_SCALE);
             return Component.literal(StatuePoses.ROTATION_FORMAT.format(mouseValue));
         }
 
@@ -264,8 +264,8 @@ public class StatuePositionScreen extends StatueButtonsScreen {
 
         private void setupButtonVisibility() {
             if (this.toggleButton != null && this.resetButton != null) {
-                this.resetButton.visible = CommonHelper.hasAltDown();
-                this.toggleButton.visible = !this.resetButton.visible;
+                this.resetButton.setVisible(CommonHelper.hasAltDown());
+                this.toggleButton.setVisible(!this.resetButton.isVisible());
             }
         }
 
@@ -279,8 +279,9 @@ public class StatuePositionScreen extends StatueButtonsScreen {
                 }
 
                 @Override
-                public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-                    super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+                public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+                    super.extractWidgetRenderState(guiGraphics);
+                    int mouseX = guiGraphics.mouseX();
                     double mouseValue = StatuePoses.snapValue((mouseX - this.getX()) / (double) this.getWidth(),
                             this.getSnapInterval());
                     this.setTooltip(Tooltip.create(StatuePositionScreen.SliderWidget.this.getTooltipComponent(mouseValue)));
@@ -341,7 +342,7 @@ public class StatuePositionScreen extends StatueButtonsScreen {
                         posX + 76 + i * 24 + (i > 1 ? 1 : 0), posY + 1, 20, 20, BUTTON_SPRITES, (Button button) -> {
                     this.setActiveIncrement(button, increment);
                 }, Component.literal(String.valueOf(getBlockPixelIncrement(increment)))));
-                TooltipBuilder.create(getPixelIncrementComponent(increment), getBlockIncrementComponent(increment))
+                TooltipBuilder.create().messages(getPixelIncrementComponent(increment), getBlockIncrementComponent(increment))
                         .build(widget);
                 if (increment == currentIncrement) {
                     widget.active = false;
@@ -415,7 +416,7 @@ public class StatuePositionScreen extends StatueButtonsScreen {
                         this.setPositionValue(this.getPositionValue() + currentIncrement);
                     }));
             TooltipBuilder.create()
-                    .setLines(() -> Collections.singletonList(Component.translatable(INCREMENT_TRANSLATION_KEY,
+                    .messages(() -> Collections.singletonList(Component.translatable(INCREMENT_TRANSLATION_KEY,
                             getPixelIncrementComponent(currentIncrement))))
                     .build(incrementButton);
             AbstractWidget decrementButton = this.addRenderableWidget(new ImageButton(posX + 149,
@@ -427,7 +428,7 @@ public class StatuePositionScreen extends StatueButtonsScreen {
                         this.setPositionValue(this.getPositionValue() - currentIncrement);
                     }));
             TooltipBuilder.create()
-                    .setLines(() -> Collections.singletonList(Component.translatable(DECREMENT_TRANSLATION_KEY,
+                    .messages(() -> Collections.singletonList(Component.translatable(DECREMENT_TRANSLATION_KEY,
                             getPixelIncrementComponent(currentIncrement))))
                     .build(decrementButton);
         }

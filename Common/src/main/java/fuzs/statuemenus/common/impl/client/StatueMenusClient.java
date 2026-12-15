@@ -1,7 +1,7 @@
 package fuzs.statuemenus.common.impl.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.statuemenus.common.api.v1.client.gui.screens.*;
 import fuzs.statuemenus.common.api.v1.network.client.data.DataSyncHandler;
@@ -11,12 +11,12 @@ import fuzs.statuemenus.common.api.v1.world.inventory.data.PosePartMutator;
 import fuzs.statuemenus.common.api.v1.world.inventory.data.StatueScreenType;
 import fuzs.statuemenus.common.api.v1.world.inventory.data.StatueStyleOption;
 import fuzs.statuemenus.common.impl.StatueMenus;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.MenuType;
 
 import java.util.List;
 
@@ -66,16 +66,14 @@ public class StatueMenusClient implements ClientModConstructor {
         StatueScreenFactory.register(StatueScreenType.POSITION, StatuePositionScreen::new);
     }
 
-    @SuppressWarnings({"unchecked", "Convert2MethodRef"})
     @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
         if (!ModLoaderEnvironment.INSTANCE.isDevelopmentEnvironment(StatueMenus.MOD_ID)) {
             return;
         }
 
-        context.registerMenuScreen((MenuType<StatueMenu>) BuiltInRegistries.MENU.getValue(StatueMenus.ARMOR_STAND_IDENTIFIER),
-                (StatueMenu menu, Inventory inventory, Component component) -> {
-                    return StatueScreenFactory.createLastScreenType(menu, inventory, component);
-                });
+        context.register(ClientRegistries.MENU_SCREEN,
+                StatueMenus.ARMOR_STAND_KEY.identifier().getPath(),
+                (MenuScreens.ScreenConstructor<StatueMenu, AbstractStatueScreen>) StatueScreenFactory::createLastScreenType);
     }
 }

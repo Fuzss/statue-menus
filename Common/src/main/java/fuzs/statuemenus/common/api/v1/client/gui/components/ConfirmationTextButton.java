@@ -15,9 +15,9 @@ public class ConfirmationTextButton extends ConfirmationButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         this.setMessage(this.getMessage(this.hasBeenClickedRecently()));
-        super.extractContents(graphics, mouseX, mouseY, partialTicks);
+        super.extractContents(graphics);
     }
 
     protected Component getMessage(boolean hasBeenClickedRecently) {

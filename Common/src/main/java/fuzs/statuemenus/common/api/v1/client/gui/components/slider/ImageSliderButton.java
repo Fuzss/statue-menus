@@ -7,7 +7,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 public abstract class ImageSliderButton extends AbstractSliderButton implements ClearableSliderButton {
     private boolean dirty;
@@ -36,7 +35,7 @@ public abstract class ImageSliderButton extends AbstractSliderButton implements 
 
     @Override
     protected void setValue(double newValue) {
-        double value = StatuePoses.snapValue(Mth.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
+        double value = StatuePoses.snapValue(Math.clamp(newValue, 0.0, 1.0), this.getSnapInterval());
         super.setValue(value);
     }
 

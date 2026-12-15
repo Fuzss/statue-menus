@@ -10,7 +10,6 @@ import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.renderer.texture.TickableTexture;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -119,12 +118,12 @@ public abstract class StatueWidgetsScreen extends AbstractStatueScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         for (ArmorStandWidget widget : this.getActivePositionComponentWidgets()) {
-            widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(guiGraphics);
         }
 
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
     }
 
     @FunctionalInterface
@@ -132,7 +131,7 @@ public abstract class StatueWidgetsScreen extends AbstractStatueScreen {
 
     }
 
-    protected abstract class ArmorStandWidget extends AbstractContainerEventHandler implements Renderable, TickableTexture {
+    protected abstract class ArmorStandWidget extends AbstractContainerEventHandler implements Renderable {
         private final List<GuiEventListener> children = new ArrayList<>();
         protected final Component title;
         protected int posX;
@@ -153,7 +152,6 @@ public abstract class StatueWidgetsScreen extends AbstractStatueScreen {
             return this.children;
         }
 
-        @Override
         public void tick() {
             // NO-OP
         }
@@ -187,7 +185,7 @@ public abstract class StatueWidgetsScreen extends AbstractStatueScreen {
         public void setVisible(boolean visible) {
             for (GuiEventListener widget : this.children()) {
                 if (widget instanceof AbstractWidget abstractWidget) {
-                    abstractWidget.visible = visible;
+                    abstractWidget.setVisible(visible);
                 }
             }
         }
@@ -200,12 +198,12 @@ public abstract class StatueWidgetsScreen extends AbstractStatueScreen {
 
         protected <T extends GuiEventListener & Renderable> T addRenderableOnly(T widget) {
             this.children.add(widget);
-            StatueWidgetsScreen.this.addRenderableOnly(widget);
+            StatueWidgetsScreen.this.renderables.add(widget);
             return widget;
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
             int x = this.posX + 36;
             int y = this.posY + 6;
             if (StatueWidgetsScreen.this.disableMenuRendering()) {

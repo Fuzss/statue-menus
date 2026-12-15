@@ -195,14 +195,14 @@ public record PosePartMutator(Identifier id,
                 throw new IllegalArgumentException("Min must be smaller than max: %s >= %s".formatted(min, max));
             }
 
-            if (Mth.clamp(min, MIN_VALUE, MAX_VALUE) != min) {
+            if (Math.clamp(min, MIN_VALUE, MAX_VALUE) != min) {
                 throw new IllegalArgumentException("Min out of bounds, must be between %s and %s, was %s".formatted(
                         MIN_VALUE,
                         MAX_VALUE,
                         min));
             }
 
-            if (Mth.clamp(max, MIN_VALUE, MAX_VALUE) != max) {
+            if (Math.clamp(max, MIN_VALUE, MAX_VALUE) != max) {
                 throw new IllegalArgumentException("Max out of bounds, must be between %s and %s, was %s".formatted(
                         MIN_VALUE,
                         MAX_VALUE,
@@ -227,7 +227,7 @@ public record PosePartMutator(Identifier id,
         }
 
         public double clamp(double value) {
-            return Mth.clamp(value, this.min, this.max);
+            return Math.clamp(value, this.min, this.max);
         }
 
         public double random() {

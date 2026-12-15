@@ -5,15 +5,14 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
 import fuzs.statuemenus.common.impl.StatueMenus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
     public static final Identifier SLIDER_SPRITE = StatueMenus.id("container/statue/slider");
@@ -34,12 +33,12 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
     public abstract void refreshValues();
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int sliderX = (int) (this.horizontalValue * (double) (this.width - SLIDER_HANDLE_SIZE - 2));
         int sliderY = (int) (this.verticalValue * (double) (this.height - SLIDER_HANDLE_SIZE - 2));
-        if (!this.active || !this.isHoveredOrFocused()
+        if (!this.active || !this.isHighlighted()
                 || !this.isHorizontalValueLocked() && !this.isVerticalValueLocked()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(GuiPipeline.TEXTURED,
                     SLIDER_SPRITE,
                     this.getX(),
                     this.getY(),
@@ -47,7 +46,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
                     this.height,
                     ARGB.white(this.alpha));
         } else if (this.isHorizontalValueLocked() && this.isVerticalValueLocked()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(GuiPipeline.TEXTURED,
                     SLIDER_SPRITE,
                     this.getX() + sliderX,
                     this.getY() + sliderY,
@@ -55,7 +54,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
                     SLIDER_HANDLE_SIZE + 2,
                     ARGB.white(this.alpha));
         } else if (this.isHorizontalValueLocked()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(GuiPipeline.TEXTURED,
                     SLIDER_SPRITE,
                     this.getX() + sliderX,
                     this.getY(),
@@ -63,7 +62,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
                     this.height,
                     ARGB.white(this.alpha));
         } else {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(GuiPipeline.TEXTURED,
                     SLIDER_SPRITE,
                     this.getX(),
                     this.getY() + sliderY,
@@ -73,7 +72,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
         }
 
         Identifier handleSprite = SLIDER_HANDLE_SPRITES.get(this.active, this.isHovered || this.canChangeValue);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 handleSprite,
                 this.getX() + 1 + sliderX,
                 this.getY() + 1 + sliderY,
@@ -155,7 +154,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
     protected void setHorizontalValue(double newValue) {
         double oldValue = this.horizontalValue;
         if (!this.isHorizontalValueLocked()) {
-            this.horizontalValue = Mth.clamp(newValue, 0.0, 1.0);
+            this.horizontalValue = Math.clamp(newValue, 0.0, 1.0);
         }
 
         if (oldValue != this.horizontalValue) {
@@ -170,7 +169,7 @@ public abstract class AbstractSquareSliderButton extends AbstractSliderButton {
     protected void setVerticalValue(double newValue) {
         double oldValue = this.verticalValue;
         if (!this.isVerticalValueLocked()) {
-            this.verticalValue = Mth.clamp(newValue, 0.0, 1.0);
+            this.verticalValue = Math.clamp(newValue, 0.0, 1.0);
         }
 
         if (oldValue != this.verticalValue) {
