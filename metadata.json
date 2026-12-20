@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.4",
+    "minecraft": "26.4.1",
     "mod": {
         "id": "statuemenus",
         "group": "fuzs.statuemenus",
         "name": "Statue Menus",
-        "version": "26.4.0",
+        "version": "26.4.1",
         "authors": [
             "Fuzs"
         ],
